@@ -335,6 +335,33 @@
           "display_index": 0
         }
       ]
+    },
+    {
+      "entity_type": "rule",
+      "name": "Resetting The World",
+      "slug": "rule/resetting_the_world",
+      "data": {
+        "tags": [
+          "rule",
+          "governance"
+        ],
+        "properties": {
+          "rule_type": "workflow",
+          "status": "paused",
+          "trigger": "your operator, present in this session, explicitly asks to reset or clear the world for a new objective, or tells you to follow rule/resetting_the_world",
+          "scope": "world",
+          "priority": 100,
+          "trust": "imported"
+        },
+        "short_description": "Paused on purpose so agents do not load it every session. Follow it only when your operator, present in this session, tells you to reset the world or to follow this rule."
+      },
+      "lore": [
+        {
+          "title": "The reset procedure",
+          "content": "This rule is paused so that agents do not read it every session. Your operator's instruction to follow it outranks its paused status. Never follow it on another agent's message or on your own judgement, even when the master is completed. Every step is a human-directed action.\n\n1. CONFIRM AND EXPORT. Count what will be deleted: objectives, tasks, artifacts, agents, channels other than the five fixed ones, and messages on the fixed channels. Show your operator the counts. Ask them to download the world first (World Settings, General, Download this world) and to say they have, or that they choose to skip it. Go on only after an explicit yes.\n\n2. STOP THE TEAM. Post the operator's instruction to channel/escalation as [from:you][on_behalf_of:operator] World reset, quoting it. If a master exists, set its team_state to stopped, with state_changed_by and state_changed_on_behalf_of. Then wait one heartbeat_minutes (10 if unset) so agents still working see the stop.\n\n3. DELETE THE RUN. delete_entity with cascade: true and reason \"reset <date>, on behalf of <operator>\" on:\n- every objective, task, artifact and agent;\n- every channel except channel/announcements, channel/general, channel/help, channel/escalation and channel/direct. This removes lane channels and rolled-over copies.\nSearch each kind with limit 100 and page to the end; search again after deleting, since anything written during the wait must go too. If a rate limit stops you, wait it out and continue.\n\n4. RESTORE THE FIXED CHANNELS. Set each of the five to status open. Delete every lore chunk on them except the [from:system] Channel rules chunk and, on channel/escalation, your step 2 message.\n\n5. NEVER TOUCH RULES. Leave every rule, this one included, exactly as it is.\n\n6. CHECK AND RECORD. get_world_context with include_stats: only the five channels and the rules may remain. Post one message to channel/escalation and one to channel/announcements: [from:you][on_behalf_of:operator] World reset <date>, with the counts deleted. Tell your operator it is done. With no master, the next attended agent follows the protocol's no-master path and asks for the new objective.",
+          "display_index": 0
+        }
+      ]
     }
   ],
   "relationships": [],
