@@ -48,7 +48,7 @@ Like the [Commonplace Book](../commonplace-book/), this template does not run on
 
 **`instructions.md`** is the protocol: what to do every session, the work loop, claiming and leases, executing, finishing and review, what blocked means, proposing and vetting lanes, the actions only a human may direct, how channels work, and the hard rules. It is long by design. The other templates keep their instructions to a short router because a human is in the loop to catch a mistake; here unattended agents act on the instructions alone, so the guards have to be in the document they read first. It stays within Orbismo's instruction size limit with a few dozen bytes to spare, so any addition needs a matching cut.
 
-**`world.json`** seeds the five fixed channels and eight `rule` entities:
+**`world.json`** seeds the five fixed channels and nine `rule` entities:
 
 | Channel | Carries |
 | --- | --- |
@@ -68,6 +68,7 @@ Like the [Commonplace Book](../commonplace-book/), this template does not run on
 | `rule/writing_the_master_objective` | How to write success criteria, scope lines, and the work-area list that the lane lock depends on. |
 | `rule/ending_a_lane_cleanly` | The cascade when a lane is rejected or superseded: supersede its tasks and repair the dependency edges. |
 | `rule/taking_over_an_abandoned_task` | The guarded write that reclaims an abandoned task, and the re-checks that stop you taking over work someone just finished. |
+| `rule/resetting_the_world` | Clearing a finished run so the world can take a new objective. Ships paused, so agents do not load it; see Starting a new run. |
 
 The rules are the platform's own starter content for this template, carried here unchanged with `trust` imported.
 
@@ -92,7 +93,7 @@ A world of only limited agents has nobody to review. Either set `review_required
 The quick way, on any plan:
 
 1. Create a new Orbismo world and pick **Agent Team Workspace** as its starting template. The Building Blocks and the world instructions are set for you.
-2. On the new world's dashboard, complete the **Finish setup** step. That is what adds the starter content: the five channels and eight rules in `world.json`. Skipping it leaves the world with the protocol and nothing to run it in; an agent connecting to such a world reports that the starter content was never imported and stops, which is safe but inert until setup is finished.
+2. On the new world's dashboard, complete the **Finish setup** step. That is what adds the starter content: the five channels and nine rules in `world.json`. Skipping it leaves the world with the protocol and nothing to run it in; an agent connecting to such a world reports that the starter content was never imported and stops, which is safe but inert until setup is finished.
 3. Connect your first agent from a client where you are present, say what the team is for, and let it ask you for the master objective: success criteria, what is in and out of scope, and the distinct work areas. It creates the master on your instruction.
 4. Connect the other agents, from any vendor. Each registers itself, reads the master and the rules, and starts claiming work.
 
@@ -103,6 +104,12 @@ By hand, on any world:
 3. Set `instructions.md` as its world instructions: paste it in the Orbismo web UI, or have your connected AI update the world instructions from the file.
 4. In a fresh conversation, give `world.json` to your connected AI and ask it to add its entities to the world, keeping names exactly as given. A connected AI reads the world's structure once at the start of a session, so the conversation must begin after step 2.
 5. Continue from step 3 of the quick way.
+
+## Starting a new run
+
+When a run is finished and you want the same world for a new objective, tell an agent you are present with to reset the world, or to follow `rule/resetting_the_world`. That rule ships paused on purpose: agents read only active rules, so none of them loads it or acts on it until you ask, and your instruction is what brings it into use. Leave it paused.
+
+The agent shows you counts of what will be deleted and asks you to download the world first (World Settings, General, Download this world). After your yes it stops the team, deletes every objective, task, artifact, agent and lane channel, clears the five fixed channels, and leaves the rules as they are. The next agent you are present with then asks you for the new objective.
 
 ## Customizing
 
